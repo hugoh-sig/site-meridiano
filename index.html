@@ -1,290 +1,93 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transecto: a rua e o satélite na mesma medida · Meridiano Tecnologia</title>
-<meta name="description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite. Duas edições em Belo Horizonte, publicadas com fonte, método, validação e limites.">
-<meta property="og:title" content="Transecto: a rua e o satélite na mesma medida">
-<meta property="og:description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite.">
-<meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
-<meta property="og:url" content="https://meridianotecnologia.com.br/">
-<meta property="og:type" content="website">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meridiano Tecnologia: sensoriamento remoto, geoprocessamento e dados</title>
+<meta name="description" content="Sensoriamento remoto, geoprocessamento, dados e aplicativos. Imagens de satélite e trabalho de campo para entender um lugar.">
+<link rel="canonical" href="https://meridianotecnologia.com.br/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Meridiano Tecnologia">
+<meta property="og:title" content="Meridiano Tecnologia"><meta property="og:description" content="Sensoriamento remoto, geoprocessamento, dados e aplicativos. Imagens de satélite e trabalho de campo para entender um lugar.">
+<meta property="og:url" content="https://meridianotecnologia.com.br/"><meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og-meridiano.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meridiano, com o Rio Juruá formando a letra M em imagem de satélite">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Transecto: a rua e o satélite na mesma medida">
-<meta name="twitter:description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite.">
-<meta name="twitter:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/commissioner-flare-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/home/rio.webp" as="image" type="image/webp">
 <style>
-/* Home: abertura em tela inteira, coluna de texto de 680px, ritmo assimétrico */
-main { max-width: none; padding-inline: 0; padding-bottom: 0; }
-.col { max-width: 680px; margin-inline: auto; padding-inline: 24px; }
-
-.pular {
-  position: absolute; left: -9999px; z-index: 3;
-  background: #fafafa; color: #1B4D3E; padding: 8px 16px;
-}
-.pular:focus { left: 8px; top: 8px; }
-
-/* Cabeçalho sobreposto à abertura */
-header {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-  max-width: none; padding: 24px 24px 0;
-}
-.marca, header nav a { color: #fafafa; }
-header a:focus-visible { outline-color: #fafafa; }
-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Abertura: a tela inteira */
-.abertura { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; background: #14211c; }
-.abertura picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.abertura::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 160px;
-  background: linear-gradient(to bottom, rgba(8, 18, 14, 0.72), rgba(8, 18, 14, 0));
-}
-.abertura-texto {
-  position: relative; width: 100%;
-  background: linear-gradient(to top, rgba(8, 18, 14, 0.9) 0%, rgba(8, 18, 14, 0.62) 55%, rgba(8, 18, 14, 0) 100%);
-  padding-top: 128px;
-}
-.abertura-texto .col { padding-bottom: 48px; }
-.abertura h1 { color: #fafafa; margin-top: 0; font-size: clamp(30px, 4.5vw, 42px); max-width: 17em; }
-.abertura-texto p { color: rgba(250, 250, 250, 0.92); max-width: 34em; margin-top: 16px; }
-
-/* Abertura com vídeo (princípios, revisão de 26/11/2026): a capa é a imagem;
-   o vídeo só é buscado depois da carga, sem som, com pausa, e não roda com
-   prefers-reduced-motion nem com economia de dados */
-.abertura-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.abertura-video.ativo { opacity: 1; }
-.abertura::before { z-index: 1; }
-.abertura-texto { z-index: 1; }
-.abertura-acao a { color: #fafafa; font-weight: 500; }
-.abertura-mov { margin-top: 16px; }
-.abertura-mov button { font: inherit; font-size: 13px; color: rgba(250,250,250,0.85); background: none; border: 1px solid rgba(250,250,250,0.5); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
-.abertura-mov button:focus-visible { outline: 2px solid #fafafa; outline-offset: 2px; }
-.caso-video { background: #14211c; }
-.caso-video video { display: block; width: 100%; height: auto; }
-
-/* Hover discreto nos links do corpo */
-main a:hover, footer a:hover { color: #14382d; text-decoration-thickness: 2px; }
-
-/* Seções do produto: coluna estreita, sem cartão */
-.secao { margin-top: 96px; }
-.secao h2 { margin-top: 0; }
-.secao ul { padding-left: 20px; }
-.secao li { margin-top: 12px; }
-.achado { margin-top: 96px; }
-.achado h2 { margin-top: 0; }
-.caso-video { max-width: 1280px; margin: 32px auto 0; }
-/* Números: só resultado publicado, com contexto e método a um clique */
-.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-.numeros div { border-top: 2px solid #1B4D3E; padding-top: 8px; }
-.numeros b { display: block; font-size: 30px; line-height: 1.2; color: #1B4D3E; font-variant-numeric: tabular-nums; }
-.numeros span { font-size: 14px; line-height: 1.45; display: block; }
-@media (max-width: 560px) { .numeros { grid-template-columns: 1fr; } }
-.publicacao { margin-top: 112px; }
-.publicacao a { color: #7fd3ae; }
-.publicacao a:hover { color: #fafafa; }
-.publicacao a:focus-visible { outline-color: #fafafa; }
-
-/* Publicação: o momento de silêncio, agora em fundo invertido */
-.publicacao { padding-top: 128px; padding-bottom: 128px; text-align: center; background: #111816; color: #fafafa; }
-.publicacao .col { max-width: 620px; }
-.publicacao h2 { margin-top: 0; font-size: 17px; font-weight: 500; color: #fafafa; letter-spacing: 0.02em; }
-.publicacao .frase { font-size: clamp(24px, 3.5vw, 30px); font-weight: 700; line-height: 1.3; color: #7fd3ae; margin-top: 24px; }
-.publicacao .apoio { margin-top: 24px; max-width: 30em; margin-inline: auto; }
-
-/* Método: numeração discreta, sem cartão e sem ícone */
-.metodo { margin-top: 112px; }
-.metodo ol { list-style: none; counter-reset: passo; margin-top: 48px; }
-.metodo li { counter-increment: passo; margin-top: 40px; }
-.metodo li::before {
-  content: counter(passo, decimal-leading-zero);
-  content: counter(passo, decimal-leading-zero) / "";
-  display: block; color: #1B4D3E; font-size: 13px; font-weight: 500;
-  letter-spacing: 0.12em; margin-bottom: 4px;
-}
-.metodo li strong { color: #1B4D3E; }
-
-/* Responsável técnico fecha em coluna estreita; contato em fundo invertido */
-.responsavel { margin-top: 96px; }
-.contato { margin-top: 96px; padding-top: 88px; padding-bottom: 96px; background: #111816; color: #fafafa; }
-.contato h2 { margin-top: 0; color: #7fd3ae; }
-.contato .canais { margin-top: 16px; }
-.contato a { color: #7fd3ae; }
-.contato a:hover { color: #fafafa; text-decoration-thickness: 2px; }
-.contato a:focus-visible { outline-color: #fafafa; }
-
-footer { margin-top: 96px; position: relative; }
-.coordenadas { font-size: 12px; letter-spacing: 0.18em; color: #1B4D3E; }
-
-/* Elementos de margem: só aparecem acima de 1100px; abaixo disso a
-   numeração volta ao fluxo, os rótulos somem e as coordenadas ficam no fluxo */
-@media (min-width: 1100px) {
-  .metodo li { position: relative; }
-  .metodo li::before {
-    position: absolute; top: 0;
-    left: calc((680px - 100vw) / 2);
-    font-size: 30px; line-height: 1.2; letter-spacing: 0.06em;
-    color: rgba(27, 77, 62, 0.4); margin-bottom: 0;
-  }
-  .coordenadas {
-    position: absolute; top: 32px; margin: 0;
-    left: calc((680px - 100vw) / 2 + 24px);
-  }
-}
+@font-face{font-family:Commissioner;font-weight:400 700;font-display:swap;src:url(/assets/fonts/commissioner-flare-latin.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}html,body{background:#000}
+body{font:400 18px/1.6 Commissioner,system-ui,sans-serif;color:#f3f0ea;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2px solid #f0b45c;outline-offset:4px}
+#d{height:1000vh;position:relative}#p{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+header{position:absolute;z-index:5;inset:0 0 auto;padding:24px clamp(24px,5vw,64px);display:flex;justify-content:space-between;align-items:center;text-shadow:0 0 18px rgba(0,0,0,.55)}
+.m{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;letter-spacing:.14em;text-decoration:none}.m svg{height:19px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(0,0,0,.5))}header>a:last-child{font-size:15px;text-decoration:none;padding:8px 0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(4,6,8,.8),rgba(4,6,8,.42) 11%,transparent 24%),linear-gradient(to top,rgba(4,6,8,.92),rgba(4,6,8,.55) 26%,transparent 56%)}
+.t{position:absolute;left:clamp(24px,5vw,64px);right:24px;bottom:clamp(76px,13vh,124px);opacity:0;font-size:clamp(36px,6.2vw,78px);line-height:1.06;letter-spacing:-.03em;font-weight:500;max-width:11em;text-wrap:balance}
+.t small{display:block;font-size:clamp(17px,1.65vw,21px);letter-spacing:-.003em;line-height:1.55;font-weight:400;margin-top:20px;max-width:29em;color:#d9d3c8;text-wrap:pretty}
+#t1{opacity:1}#t3,#t4{left:24px;right:24px;margin-inline:auto;max-width:none;text-align:center}#t3{bottom:auto;top:50%;transform:translateY(-50%)}
+#t4{bottom:clamp(56px,9vh,96px)}#t4 small{margin-inline:auto}#t4 span{display:block}
+.s{position:absolute;left:50%;bottom:0;width:1px;height:56px;background:linear-gradient(transparent,#fff);animation:s 2.4s ease-in-out infinite;transform-origin:top}@keyframes s{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1);opacity:0}}
+.ft{position:relative;isolation:isolate}.bg{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;object-fit:cover;z-index:-2;margin-bottom:-100vh;margin-bottom:-100svh}
+.ft::before,.ft::after{content:"";position:absolute;left:0;right:0;z-index:-1;pointer-events:none}.q::before{inset:0;background:linear-gradient(#000,transparent 16vh,transparent 56vh,rgba(3,12,14,.62) 92vh,rgba(3,12,14,.5) 130vh,rgba(3,12,14,.58) calc(100% - 18vh),#000)}
+.tx{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(24px,5vw,64px)}
+.q p,.li li{text-shadow:0 1px 22px rgba(0,6,16,.6)}.q p{font-size:clamp(28px,4vw,50px);line-height:1.24;letter-spacing:-.022em;font-weight:500;max-width:21em;text-wrap:pretty}
+.q{overflow:clip}@media(min-aspect-ratio:1/1){.q .bg{transform:translateY(-9%) scale(1.42)}}
+.mm{justify-content:flex-end;padding-bottom:clamp(36px,7vh,72px)}.mm h2{font-size:clamp(30px,4vw,50px);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-wrap:balance}.mm ul{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 34px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}.mm li{display:flex;align-items:center;gap:9px}.mm svg{width:20px;height:20px}
+.li h2{font-size:17px;font-weight:500;letter-spacing:0;color:#e3e8ee}.li ul{list-style:none;padding:0;margin-top:20px;max-width:1100px}.li li{font-size:clamp(31px,6vw,76px);line-height:1.12;letter-spacing:-.03em;font-weight:500;padding-block:.3em;border-top:1px solid rgba(255,255,255,.38)}.li li:last-child{border-bottom:1px solid rgba(255,255,255,.38)}
+.c .tr{object-position:68% 60%}.c::before{inset:0;background:linear-gradient(transparent 26%,rgba(2,5,10,.5) 46%,rgba(0,0,0,.78) 76%,#000)}
+.c .tx{justify-content:flex-end;padding-bottom:28px}.c h2{font-size:clamp(38px,6.2vw,78px);line-height:1.06;letter-spacing:-.03em;font-weight:500;text-wrap:balance;max-width:11em}
+.a{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:40px}.b{background:#f3f0ea;color:#14120e;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:4px}.b:hover{background:#f0b45c}
+footer{margin-top:72px;font-size:13px;color:#aaa69d;display:flex;flex-wrap:wrap;gap:6px 28px}
+@media(prefers-reduced-motion:reduce){.s{animation:none}}
+body{font-family:Commissioner,system-ui,sans-serif;word-spacing:.05em}
+.t,.li li,.c h2{font-weight:480;letter-spacing:-.018em;word-spacing:.04em}
+.q p,.mm h2{font-weight:480;letter-spacing:-.014em;word-spacing:.04em}
+.t small{font-weight:400;letter-spacing:0;word-spacing:.05em}
+.m{font-weight:560;letter-spacing:.13em}
+.mm ul{font-variant-numeric:lining-nums proportional-nums;letter-spacing:.005em}
+@media(min-width:700px){.q p{text-wrap:balance}}
+.c h2{text-shadow:0 1px 26px rgba(0,4,12,.6)}
 </style>
-</head>
-<body>
-<a class="pular" href="#achado">Pular para o conteúdo</a>
-<header>
-  <a class="marca" href="/">
-    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
-    <span>MERIDIANO TECNOLOGIA</span>
-  </a>
-  <nav aria-label="Principal">
-    <a href="/#edicoes">Transecto BH</a>
-    <a href="/notas/transecto-bh-2/">Nota técnica</a>
-    <a href="/sobre.html">Sobre</a>
-    <a href="/#contato">Contato</a>
-  </nav>
-</header>
-<main>
-  <section class="abertura">
-    <picture>
-      <img class="abertura-capa" src="/transecto/2/video/abertura-capa.jpg" sizes="100vw" srcset="/transecto/2/video/abertura-capa-800.jpg 800w, /transecto/2/video/abertura-capa.jpg 1280w" width="1280" height="720" fetchpriority="high" alt="Avenida arborizada de Belo Horizonte vista do teto de um veículo, em um dos 273 trechos da edição 2 do Transecto BH">
-    </picture>
-    <video class="abertura-video" muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/transecto/2/video/abertura.mp4"></video>
-    <div class="abertura-texto">
-      <div class="col">
-        <h1>A rua e o satélite na mesma medida.</h1>
-        <p>O Transecto mede um trajeto duas vezes: ao nível de quem passa, com câmera 360° e GPS, e de cima, por satélite. Trecho a trecho, mostra onde as duas leituras concordam e onde se afastam.</p>
-        <p class="abertura-acao"><a href="/transecto/2/">Abrir a edição mais recente: 14 km, do centro ao alto da serra</a></p>
-        <p class="abertura-mov" hidden><button type="button" id="mov" aria-pressed="false">Pausar o vídeo</button></p>
-      </div>
-    </div>
-  </section>
+<noscript><style>#d{height:100svh}#p{background:url(/assets/img/home/rio.webp) 50% 30%/cover}.s{display:none}</style></noscript></head><body><main>
+<section id="d"><div id="p"><canvas id="c" role="img" aria-label="Rio dourado visto do espaço, copa de árvore vista de baixo e o sol surgindo na borda da Terra"></canvas><div class="v" id="v"></div>
+<header><a class="m" href="/" aria-label="Meridiano Tecnologia, início"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 14758 1450"><path fill="currentColor" d="M95.8,635.4L58.1,716.8L31.9,798.9L9.4,901.0L0.3,993.4L2.0,1063.7L12.1,1141.6L63.0,1345.8L78.6,1426.0L376.8,1426.0L356.1,1298.1L298.3,1086.7L285.6,1003.7L287.4,943.4L301.4,860.3L318.6,798.7L342.9,743.6L390.7,670.8L446.8,608.2L501.3,563.7L630.0,473.0L702.1,431.6L856.6,360.8L905.4,344.2L954.0,339.1L1003.0,341.5L1040.6,347.9L1056.9,354.4L1062.3,368.7L1077.8,436.5L1087.5,504.0L1091.5,757.4L1098.7,831.0L1110.9,906.9L1130.9,991.8L1161.9,1086.8L1196.7,1172.1L1229.6,1233.5L1265.3,1284.1L1310.4,1331.8L1354.1,1365.4L1401.9,1391.8L1451.3,1410.7L1515.5,1425.4L1632.4,1425.3L1670.5,1417.4L1712.4,1403.2L1752.8,1383.3L1790.5,1357.7L1824.6,1326.6L1846.2,1301.2L1870.7,1263.6L1890.1,1221.8L1906.1,1167.0L1913.9,1117.7L1933.0,813.5L1945.0,718.9L1995.4,515.7L2014.4,464.4L2036.1,424.6L2066.9,384.6L2102.2,351.3L2138.6,325.9L2187.4,301.0L2242.9,279.2L2290.2,266.8L2334.2,264.6L2381.5,272.4L2407.0,282.5L2427.6,296.0L2444.8,314.6L2456.9,336.7L2469.7,375.5L2477.5,415.4L2483.9,518.6L2478.9,692.3L2469.8,799.8L2457.8,858.5L2396.9,1096.6L2376.1,1222.3L2372.5,1282.3L2373.9,1333.0L2389.2,1426.0L2748.3,1426.0L2708.5,1357.2L2689.5,1314.4L2679.2,1273.5L2675.7,1223.0L2685.0,1116.6L2734.8,884.2L2748.5,776.2L2755.9,507.0L2751.1,421.4L2739.3,343.6L2721.3,276.6L2700.3,224.1L2672.5,174.4L2641.6,134.1L2601.9,95.7L2557.9,64.2L2506.7,37.7L2457.9,20.1L2371.0,3.1L2285.0,0.8L2200.4,13.2L2117.1,38.2L2028.3,76.2L1958.1,118.6L1890.4,174.8L1830.6,242.5L1789.3,304.9L1755.6,373.4L1730.2,444.3L1697.2,563.5L1672.6,667.8L1657.2,760.4L1639.1,943.3L1627.6,1117.3L1618.2,1143.2L1595.3,1157.8L1570.8,1160.3L1542.2,1155.4L1516.1,1144.2L1494.3,1126.2L1473.8,1098.3L1457.1,1066.4L1420.6,965.0L1394.9,865.0L1378.4,758.8L1373.6,693.3L1369.6,522.6L1360.5,431.0L1339.1,320.0L1316.6,249.9L1287.1,196.1L1249.1,152.3L1197.2,114.3L1143.1,89.8L1082.8,73.9L1014.2,64.9L938.8,62.2L871.8,67.8L814.0,80.7L760.1,99.6L596.8,177.9L534.1,213.1L472.6,254.3L280.3,406.4L224.9,461.3L176.0,517.8L130.8,578.4ZM3266 1426Q3277 1309 3282 1200Q3286 1091 3286 958V476Q3286 341 3282 229Q3277 118 3266 0H4205V242Q4109 230 4000 225Q3890 220 3742 220H3398L3564 40Q3552 158 3547 270Q3542 381 3542 516V918Q3542 1050 3547 1159Q3552 1269 3564 1386L3412 1206H3762Q3887 1206 3997 1202Q4108 1197 4211 1184V1426ZM3484 811V599H3752Q3886 599 3983 597Q4080 594 4171 585V821Q4075 815 3979 813Q3882 811 3752 811ZM4721 1426Q4732 1309 4737 1200Q4741 1091 4741 958V476Q4741 341 4737 229Q4732 118 4721 0Q4792 0 4878 -2Q4965 -4 5061 -6Q5158 -8 5260 -8Q5429 -8 5544 32Q5659 73 5717 163Q5775 252 5775 400Q5775 521 5728 619Q5681 718 5575 778Q5469 837 5293 838L5388 730L5596 1014Q5645 1080 5702 1155Q5758 1230 5814 1301Q5870 1372 5917 1426H5574Q5523 1336 5474 1257Q5425 1178 5371 1102L5124 754L5281 890H4951V680H5204Q5305 680 5372 656Q5439 633 5473 578Q5507 523 5507 431Q5507 357 5483 314Q5460 270 5422 248Q5384 226 5339 219Q5294 212 5250 212H4814L5019 40Q5007 158 5003 270Q4999 381 4999 516V958Q4999 1091 5003 1200Q5007 1309 5019 1426ZM6360 1426Q6370 1309 6374 1200Q6379 1091 6379 958V478Q6379 340 6374 229Q6370 118 6360 0H6667Q6657 118 6652 229Q6646 340 6646 478V958Q6646 1091 6652 1200Q6657 1309 6667 1426ZM7222 1426Q7233 1309 7237 1200Q7242 1091 7242 958V478Q7242 340 7237 229Q7233 118 7222 0Q7312 0 7403 -2Q7494 -4 7588 -6Q7682 -7 7779 -7Q7944 -7 8071 41Q8198 90 8286 182Q8374 274 8419 407Q8465 539 8465 708Q8465 859 8424 991Q8384 1123 8296 1223Q8208 1324 8065 1380Q7922 1435 7715 1435Q7619 1435 7537 1433Q7455 1431 7379 1428Q7302 1426 7222 1426ZM7511 1213H7715Q7899 1209 8003 1142Q8106 1076 8149 963Q8191 850 8191 704Q8191 593 8166 504Q8141 414 8088 350Q8034 285 7946 250Q7859 215 7733 213H7511Q7507 288 7506 364Q7505 440 7505 534V899Q7505 989 7506 1065Q7507 1140 7511 1213ZM8961 1426Q8971 1309 8975 1200Q8980 1091 8980 958V478Q8980 340 8975 229Q8971 118 8961 0H9268Q9258 118 9253 229Q9247 340 9247 478V958Q9247 1091 9253 1200Q9258 1309 9268 1426ZM9708 1426Q9759 1312 9807 1184Q9855 1057 9895 944L10063 453Q10108 320 10140 214Q10172 108 10196 0H10581Q10606 111 10637 217Q10668 323 10712 454L10879 945Q10920 1063 10967 1188Q11014 1312 11063 1426H10749Q10725 1307 10690 1181Q10656 1056 10622 945L10397 226H10376L10149 938Q10111 1054 10078 1181Q10045 1308 10017 1426ZM10037 1101 10063 902H10739L10760 1101ZM11498 1426Q11509 1309 11513 1200Q11518 1091 11518 958V478Q11518 340 11513 229Q11509 118 11498 0H11778Q11877 163 11971 309Q12066 455 12167 599L12434 981H12454V478Q12454 340 12449 229Q12445 118 12435 0H12722Q12710 118 12705 229Q12701 340 12701 478V958Q12701 1091 12705 1200Q12710 1309 12722 1426H12450Q12368 1288 12271 1144Q12175 1000 12054 826L11783 441H11765V958Q11765 1091 11770 1200Q11774 1309 11785 1426ZM13949 1451Q13762 1451 13623 1392Q13484 1333 13393 1230Q13303 1127 13258 993Q13213 860 13213 713Q13213 505 13297 338Q13380 170 13542 71Q13704 -28 13941 -28Q14122 -28 14259 30Q14395 87 14487 188Q14579 289 14624 424Q14670 559 14670 712Q14670 924 14586 1090Q14503 1257 14341 1354Q14180 1451 13949 1451ZM13944 1232Q14062 1227 14147 1185Q14233 1142 14289 1070Q14345 999 14371 907Q14398 815 14398 712Q14398 602 14369 508Q14340 415 14283 345Q14226 276 14141 236Q14056 196 13944 191Q13828 196 13742 237Q13656 279 13599 351Q13542 422 13514 514Q13486 606 13486 712Q13486 816 13514 909Q13541 1001 13597 1072Q13653 1143 13739 1185Q13825 1227 13944 1232Z"/></svg></a><a href="#contato">Contato</a></header>
+<h1 class="t" id="t1">Do céu, a luz desenha os rios.</h1>
+<p class="t" id="t2">Da terra, a luz atravessa as folhas.</p>
+<p class="t" id="t3">Céu e terra, sob a mesma luz.</p>
+<p class="t" id="t4"><span>Lugares distantes,</span> <span>ligados pelo mesmo sol.</span><small>Ao longo de um meridiano, de polo a polo, o sol chega ao ponto mais alto no mesmo instante.</small></p>
+<span class="s" id="s"></span></div></section>
+<section class="ft q"><img class="bg" src="/assets/img/home/m-jurua.webp" width="1900" height="1900" loading="lazy" decoding="async" alt="Trecho do Rio Juruá, no Amazonas, com curvas que formam a letra M, em imagem de satélite">
+<div class="tx mm"><h2>Um M escrito pelo Rio Juruá.</h2><ul><li>3°38'09" S, 66°06'58" O</li><li>14 km de rio formam a letra</li><li><svg viewBox="-12 -12 24 24" aria-hidden="true"><g transform="rotate(-132)"><path d="M0,-10L5,8L0,4.5L-5,8Z" fill="currentColor"/></g></svg>Norte. Imagem girada 132°</li></ul></div>
+<div class="tx"><p>Do céu, olhamos com imagens de satélite. Na terra, caminhamos com o trabalho de campo. Os dados juntam os dois olhares para entender um lugar.</p></div>
+<div class="tx li"><h2>O que fazemos</h2><ul><li>Sensoriamento remoto</li><li>Geoprocessamento</li><li>Dados</li><li>Aplicativos</li></ul></div></section>
+<section class="ft c" id="contato"><img class="bg tr" src="/assets/img/home/terra.webp" width="2172" height="1010" loading="lazy" decoding="async" alt="A Terra iluminada pelo sol, vista do espaço">
+<div class="tx"><h2>Que lugar você precisa entender?</h2><div class="a"><a class="b" href="https://wa.me/5531975097001">Conversar no WhatsApp</a><a href="mailto:contato@meridianotecnologia.com.br">contato@meridianotecnologia.com.br</a></div>
+<footer><span>Meridiano Tecnologia, 2026</span><span>Fotos: NASA e Krishna K. Sahh</span><span>Rio Juruá: <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, com giro e ajuste de cor</span><a href="/privacidade.html">Privacidade do aplicativo Meu Dia com MDT</a></footer></div></section></main>
 
-  <section class="achado" id="achado">
-    <div class="col">
-      <h2>O que as duas edições encontraram</h2>
-      <p>Em dois percursos de Belo Horizonte, o verde que se vê da rua acompanhou o que o satélite mede: correlação de 0,78 no primeiro, de 4,5 km, e de 0,93 no segundo, de 14 km, com a câmera no teto. A medida se repete quando se passa de novo pelo mesmo lugar, e o modelo foi conferido ponto a ponto, à mão.</p>
-    </div>
-    <div class="caso-video">
-      <video controls preload="none" playsinline width="1280" height="720" poster="/transecto/video/transecto-indicadores-capa.jpg" aria-label="Vídeo de 38 segundos, sem som, da primeira edição: o trajeto percorrido, com o mapa e as curvas de verde visível, NDVI e temperatura de superfície">
-        <source src="/transecto/video/transecto-indicadores.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="col">
-      <div class="numeros" aria-label="Resultados da segunda edição">
-        <div><b>0,93</b><span>correlação entre o verde visto da rua e o NDVI do Sentinel-2, em 273 trechos</span></div>
-        <div><b>91,6%</b><span>de acerto do modelo em 1.184 pontos conferidos à mão</span></div>
-        <div><b>0,85</b><span>de concordância do verde entre a ida e a volta pelos mesmos trechos</span></div>
-      </div>
-      <p class="apoio">Edição 2, percurso de 28/11/2026. Como cada número foi obtido: <a href="/notas/transecto-bh-2/">nota técnica 2</a>.</p>
-    </div>
-  </section>
-
-  <section class="secao" id="edicoes">
-    <div class="col">
-      <h2>Edições</h2>
-      <p><strong>Edição 3 · 1º/12/2026. A mesma rua, duas posições da câmera.</strong> O percurso da edição 1 refeito com a mesma câmera, agora no teto. As duas posições ordenam os trechos quase do mesmo jeito (correlação de 0,91); a diferença entre as edições 1 e 2 veio do percurso, não da montagem. <a href="/transecto/3/">Peça de comparação</a></p>
-      <p><strong>Edição 2 · 28/11/2026. Do centro ao alto da serra.</strong> 14 km, 273 trechos, câmera 360° no teto do veículo e 280 m de subida. Acrescentou o céu aberto sobre a via, a altitude, a validação por pontos e o teste de ida e volta. <a href="/transecto/2/">Peça interativa</a> · <a href="/notas/transecto-bh-2/">Nota técnica 2</a></p>
-      <p><strong>Edição 1 · 26/11/2026. A rua e o satélite na mesma medida.</strong> 4,5 km, 91 trechos, câmera dentro do veículo. Mostrou onde a rua e o satélite divergem, e por quê. <a href="/transecto/">Peça interativa</a> · <a href="/transecto/fichas/">Fichas de trecho</a> · <a href="/notas/transecto-bh/">Nota técnica 1</a></p>
-    </div>
-  </section>
-
-  <section class="secao" id="perguntas">
-    <div class="col">
-      <h2>O que o Transecto responde</h2>
-      <ul>
-        <li>Onde a arborização registrada de cima chega, de fato, a quem caminha ou dirige.</li>
-        <li>Quais trechos de uma via têm a superfície mais quente, e o que a imagem mostra neles.</li>
-        <li>Onde a rua e o satélite discordam, e por quê.</li>
-      </ul>
-      <p>Serve a quem planeja, avalia ou pesquisa ruas: equipes de arborização e clima urbano, consultorias de urbanismo e meio ambiente, grupos de pesquisa.</p>
-    </div>
-  </section>
-
-  <section class="secao" id="entrega">
-    <div class="col">
-      <h2>O que se recebe</h2>
-      <p>O mesmo que está publicado nas edições, feito para o trajeto que interessa: uma avenida, um bairro, uma rota.</p>
-      <ul>
-        <li><strong>Peça interativa.</strong> Imagem, mapa e curvas sincronizados, trecho a trecho.</li>
-        <li><strong>Ficha de cada trecho.</strong> A imagem, a classificação do modelo e as medidas de satélite de cada 50 metros, <a href="/transecto/fichas/">como nas 91 fichas da primeira edição</a>.</li>
-        <li><strong>Tabela por segmento de 50 metros.</strong> Indicadores da rua e do satélite lado a lado, em CSV e GeoJSON.</li>
-        <li><strong>Nota técnica.</strong> Fontes, método e limites, para que o resultado possa ser conferido.</li>
-        <li><strong>Medida conferida.</strong> Acerto do modelo verificado em pontos classificados à mão e, quando o trajeto permite, teste de repetição.</li>
-        <li><strong>Imagens tratadas.</strong> Rostos e placas borrados e revisados antes da entrega.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="metodo" id="como">
-    <div class="col">
-      <h2>Como funciona</h2>
-      <ol>
-        <li><strong>Percurso.</strong> O trajeto é percorrido com câmera 360° e GPS. Cada imagem sai com posição e hora.</li>
-        <li><strong>Leitura da rua.</strong> Um modelo de segmentação classifica cada pixel (vegetação, céu, edificação, via) e mede quanto de cada classe ocupa o campo de visão.</li>
-        <li><strong>Leitura de cima.</strong> Para os mesmos trechos: vegetação pelo Sentinel-2, temperatura de superfície pelo Landsat e altura das árvores pelo mapa da Meta e do WRI.</li>
-        <li><strong>Cruzamento.</strong> As duas leituras são comparadas em segmentos de 50 metros, e cada discordância é examinada na imagem.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="publicacao">
-    <div class="col">
-      <h2>Publicado por inteiro</h2>
-      <p class="frase">Fonte, método e alcance, sempre declarados.</p>
-      <p class="apoio">Cada edição mede um trajeto, em um dia. Os resultados descrevem esses percursos, não a cidade. Na segunda, hipóteses e critérios foram escritos antes do processamento. Está tudo nas <a href="/notas/transecto-bh-2/">notas técnicas</a>, com o método e os dados.</p>
-    </div>
-  </section>
-
-  <section class="responsavel">
-    <div class="col">
-      <h2>Responsável técnico</h2>
-      <p><strong>Hugo Salis</strong></p>
-      <p>Engenheiro florestal, mestre em Análise e Modelagem de Sistemas Ambientais pela UFMG, com especialização em Arquitetura e Estratégia de Dados pela PUC Minas.</p>
-      <p>Trajetória em geoprocessamento e sensoriamento remoto aplicados a bacias hidrográficas, planejamento territorial e monitoramento ambiental.</p>
-    </div>
-  </section>
-
-  <section class="contato" id="contato">
-    <div class="col">
-      <h2>Contato</h2>
-      <p>Descreva o trajeto e a pergunta que ele precisa responder.</p>
-      <p class="canais"><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
-    </div>
-  </section>
-</main>
-<footer>
-  <p class="coordenadas">19°55′S 43°56′W</p>
-  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
-  <p><a href="/privacidade.html">Privacidade</a></p>
-</footer>
 <script>
-(function () {
-  var v = document.querySelector('.abertura-video'), b = document.getElementById('mov');
-  if (!v || !b || !v.play) return;
-  var c = navigator.connection || {};
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '')) return;
-  var pausado = false, visivel = true;
-  function estado() { b.setAttribute('aria-pressed', String(pausado)); b.textContent = pausado ? 'Retomar o vídeo' : 'Pausar o vídeo'; }
-  function tocar() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  window.addEventListener('load', function () {
-    v.src = v.dataset.src;
-    v.addEventListener('playing', function () { v.classList.add('ativo'); b.parentNode.hidden = false; estado(); }, { once: true });
-    tocar();
-  });
-  b.addEventListener('click', function () { pausado = !pausado; if (pausado) v.pause(); else tocar(); estado(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (!pausado && visivel) tocar(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
-    visivel = e[0].isIntersecting; if (!v.src) return; if (!visivel) v.pause(); else if (!pausado) tocar();
-  }, { threshold: 0.1 }).observe(v);
+(function(){
+var $=function(i){return document.getElementById(i)},cv=$('c'),x=cv.getContext('2d'),D=$('d'),T=[$('t1'),$('t2'),$('t3'),$('t4')],V=$('v'),S=$('s');
+var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,A=new Image,B=new Image,C=new Image,W,H,r,q=0,t0=0,vis=true;
+function c(a){return a<0?0:a>1?1:a}function e(a,b,p){p=c((p-a)/(b-a));return p*p*(3-2*p)}
+function tam(){if(cv.clientWidth===W&&cv.clientHeight===H)return;r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r}
+function foto(I,y,h,z,fx,fy,al,modo){if(al<=0||h<1||!I.ok)return;var s=Math.max(W/I.width,h/I.height)*z,w=I.width*s,g=I.height*s,px=Math.max(W-w,Math.min(0,W/2-fx*w)),py=Math.max(h-g,Math.min(0,h/2-fy*g));
+ x.save();x.beginPath();x.rect(0,y,W,h);x.clip();x.globalAlpha=al;if(modo)x.globalCompositeOperation=modo;x.drawImage(I,px,y+py,w,g);x.restore()}
+function txt(i,a,y){var s=T[i].style;s.opacity=a;s.visibility=a<.01?'hidden':'visible';if(i!=2)s.transform='translateY('+y+'px)'}
+function f(t){requestAnimationFrame(f);if(!vis||!A.ok)return;if(!t0)t0=t;
+ var a=c(-D.getBoundingClientRect().top/(D.offsetHeight-H));q=calmo?a:q+(a-q)*.1;if(Math.abs(a-q)<.0003)q=a;var p=q,n=calmo?0:t/1000;
+ x.setTransform(r,0,0,r,0,0);x.fillStyle='#000';x.fillRect(0,0,W,H);
+ var ent=calmo?1:c((t-t0)/2600);ent=ent*ent*(3-2*ent);
+ var fd=B.ok?e(.2,.33,p):0,sp=e(.47,.58,p),y=H*.5*sp,no=e(.69,.8,p),lado=W>H?1:0,m=Math.sin(n/9)*.012;
+ var zr=1.5-.0*p+(1-ent)*.12-.42*e(0,.2,p)+.5*fd;
+ if(fd<1)foto(A,0,H,zr,(lado?.44:.515)+m,.26+.1*e(0,.2,p),ent*(1-fd*fd*fd));
+ if(sp>0)foto(A,0,y,1.15,(lado?.44:.5)+m,.3,1-no);
+ if(fd>0){var zb=1.35-.3*e(.2,.46,p);foto(B,y,H-y,zb,(lado?.6:.62)-m,(.34+.06*e(.3,.46,p))*(1-sp)+.36*sp,fd*(1-no),fd<1?'lighten':null)}
+ if(sp>0&&no<1){var g=x.createLinearGradient(0,y-H*.24,0,y+H*.24);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+.9*sp+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,y-H*.24,W,H*.48)}
+ var so=e(.7,.86,p);
+ if(so>0&&C.ok){var iw=C.width,ih=C.height,s=Math.max(W/iw,H/ih)*(1.0+.12*(1-so)),X=W/2,Y=H*(lado?.36:.37)+H*.05*(1-so);
+  x.save();x.globalAlpha=c(so*1.4);x.drawImage(C,X-iw*s*.5065,Y-ih*s*(523/ih),iw*s,ih*s);x.restore();
+  var l=e(.84,.95,p);if(l>0){x.save();var u=x.createLinearGradient(0,Y-Y*l,0,Y+(H-Y)*l);u.addColorStop(0,'rgba(255,214,150,0)');u.addColorStop(.36,'rgba(255,232,196,.95)');u.addColorStop(1,'rgba(255,214,150,0)');x.fillStyle=u;x.globalAlpha=.9;x.fillRect(X-.6,Y-Y*l,1.2,Y*l+(H-Y)*l*.32);x.restore()}}
+ V.style.opacity=(1-sp)*(1-no);S.style.opacity=1-e(.01,.05,p);
+ txt(0,ent*(1-e(.15,.2,p)),-30*e(.13,.2,p));txt(1,e(.3,.35,p)*(1-e(.43,.47,p)),28*(1-e(.3,.35,p)));txt(2,e(.55,.61,p)*(1-e(.68,.73,p)),0);txt(3,e(.87,.94,p),24*(1-e(.87,.94,p)))}
+addEventListener('resize',tam);new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(D);tam();function carga(I,s,d){I.onload=function(){I.ok=1;d&&d()};I.src='/assets/img/home/'+s+'.webp'}carga(A,'rio',function(){carga(B,'copa');carga(C,'sol')});requestAnimationFrame(f)
 })();
-</script>
-</body>
-</html>
+</script></body></html>
